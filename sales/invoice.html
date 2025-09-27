@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invoice INV-33 — IN TECH SOLUTIONS</title>
+  <style>
+    :root{
+      --max-width:900px;
+      --muted:#666;
+      --accent:#0b5394;
+      --card-bg:#fff;
+      --page-bg:#f2f4f7;
+      --border:#e0e3e8;
+      --mono:'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    html,body{
+      font-family:var(--mono);
+      background:var(--page-bg);
+      padding:16px;
+      color:#111;
+      margin:0;
+    }
+    .sheet{
+      max-width:var(--max-width);
+      margin:0 auto;
+      background:var(--card-bg);
+      padding:20px;
+      border-radius:8px;
+      box-shadow:0 6px 18px rgba(15,20,30,0.06);
+      border:1px solid var(--border);
+    }
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .company{display: flex; min-width:220px;}
+    .company h1{margin:0;font-size:18px;letter-spacing:2px;color:var(--accent)}
+    .company p{margin:4px 0;font-size:13px;color:var(--muted)}
+    .meta{min-width:240px;flex:1;text-align:right}
+    .meta .boxed{background:#fafbfc;padding:10px;border-radius:6px;border:1px solid var(--border)}
+    .title-small{font-size:12px;color:var(--muted);margin-bottom:6px}
+    .big{font-weight:700;font-size:16px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .box{background:#fafafa;padding:12px;border-radius:6px;border:1px solid var(--border)}
+    .box h3{margin:0 0 6px 0;font-size:13px}
+    .box p{margin:2px 0;font-size:13px;color:var(--muted)}
+    table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px}
+    thead th{background:#62419B;padding:10px;border:1px solid var(--border);text-align:left;font-size:13px; color: white;}
+    tbody td{padding:10px;border:1px solid var(--border);vertical-align:top}
+    tfoot td{padding:10px;border:1px solid var(--border);background:#fff}
+    .right{text-align:right}
+    .center{text-align:center}
+    .small{font-size:12px;color:var(--muted)}
+    .totals{margin-top:12px;display:flex;justify-content:flex-end;overflow-x:auto}
+    .totals table{width:360px;min-width:260px}
+    .signature{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:26px}
+    .sign-box{width:240px;text-align:center}
+    .bank{margin-top:14px;background:#fafafa;padding:12px;border-radius:6px;border:1px solid var(--border);font-size:13px}
+    footer{margin-top:18px;border-top:1px dashed var(--border);padding-top:10px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+    .download-btn {
+        display: block;
+        width: fit-content;
+        margin: 16px auto;
+        padding: 10px 20px;
+        background-color: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        text-decoration: none;
+        text-align: center;
+    }
+    .download-btn:hover {
+        background-color: #083c6b;
+    }
+
+    /* ✅ Mobile Fixes */
+    @media (max-width:720px){
+      .grid{grid-template-columns:1fr}
+      .meta{text-align:left}
+      .totals{justify-content:flex-start}
+      .totals table{width:100%}
+      table, thead, tbody, th, td, tr {display:block;width:100%}
+      thead{display:none} /* Hide headers for mobile */
+      tbody tr{margin-bottom:12px;background:#fafafa;border-radius:6px;padding:8px}
+      tbody td{border:none;padding:6px 4px;display:flex;justify-content:space-between}
+      tbody td:before{
+        content:attr(data-label);
+        font-weight:600;
+        color:var(--muted);
+      }
+    }
+  </style>
+  <!-- html2pdf.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <!-- Download Button -->
+  <button class="download-btn" onclick="downloadInvoicePdf()">Download Invoice as PDF</button>
+
+  <div class="sheet" role="document" aria-label="Invoice INV-33" id="invoice-sheet">
+    <header>
+      <div class="company">
+        <div>
+           <img src="assets/img/logo/logo.png" alt="Logo">
+        </div>
+        <div>
+            <h1>IN TECH SOLUTIONS</h1>
+        <p class="small">GSTIN: <strong>33CNSPN1524P1ZG</strong></p>
+        <p class="small">T.S.NO.6943/2-B, 1, YANAIMAL STREET, Pudukkottai<br>Pudukkottai, TAMIL NADU, 622002</p>
+        <p class="small">Mobile: +91 8925462826, 8778985619<br>Email: intechsolutions15092024@gmail.com</p>
+        </div>
+       
+      </div>
+
+      <div class="meta">
+
+        <div class="boxed">
+          <div class="title-small">TAX INVOICE</div>
+          <div class="big">ORIGINAL FOR RECIPIENT</div>
+        </div>
+        <div style="height:8px"></div>
+        <div class="boxed small">
+          <div><strong>Invoice #</strong> INV-33</div>
+          <div><strong>Invoice Date</strong> 27 Sep 2025</div>
+          <div><strong>Place of Supply</strong> 33-TAMIL NADU</div>
+          <div><strong>Due Date</strong> 27 Sep 2025</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid" aria-hidden="false">
+      <div class="box" aria-label="Billing details">
+        <h3>Customer Details</h3>
+        <p><strong>Elaa Resort</strong></p>
+        <p class="small"><strong>Billing Address:</strong><br>
+          5, 6/1A, A1, Kovilpatti Main Theatre Road,<br>
+          Tirugokarnam<br>
+          Pudukkottai, TAMIL NADU, 622002
+        </p>
+      </div>
+
+      <div class="box" aria-label="Shipping details">
+        <h3>Shipping Address</h3>
+        <p class="small">5, 6/1A, A1, Kovilpatti Main Theatre Road,<br>
+          Tirugokarnam<br>
+          Pudukkottai, TAMIL NADU, 622002
+        </p>
+      </div>
+    </div>
+
+    <table aria-label="Items table">
+      <thead>
+        <tr>
+          <th style="width:36px" class="center">#</th>
+          <th>Item / HSN/SAC</th>
+          <th style="width:90px" class="right">Rate</th>
+          <th style="width:60px" class="center">Qty</th>
+          <th style="width:110px" class="right">Taxable Value</th>
+          <th style="width:120px" class="right">Tax Amount</th>
+          <th style="width:110px" class="right">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="center">1</td>
+          <td>
+            <strong>PRODOT USB MOUSE</strong><br>
+            <span class="small">HSN/SAC: 84716060</span>
+          </td>
+          <td class="right">422.88</td>
+          <td class="center">1 NOS</td>
+          <td class="right">422.88</td>
+          <td class="right">76.12 (18%)</td>
+          <td class="right">499.00</td>
+        </tr>
+
+        <tr>
+          <td class="center">2</td>
+          <td>
+            <strong>88A cartridges toner powder refill</strong><br>
+            <span class="small">HSN/SAC: 84439952</span>
+          </td>
+          <td class="right">450.00</td>
+          <td class="center">1 NOS</td>
+          <td class="right">450.00</td>
+          <td class="right">81.00 (18%)</td>
+          <td class="right">531.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="small" style="margin-top:8px;">
+      <strong>Total Items / Qty :</strong> 2 / 2
+    </div>
+
+    <div class="totals" role="presentation" aria-hidden="true">
+      <table>
+        <tbody>
+          <tr>
+            <td class="small">Taxable Amount</td>
+            <td class="right">₹872.88</td>
+          </tr>
+          <tr>
+            <td class="small">CGST 9.0%</td>
+            <td class="right">₹78.56</td>
+          </tr>
+          <tr>
+            <td class="small">SGST 9.0%</td>
+            <td class="right">₹78.56</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700">Total</td>
+            <td class="right" style="font-weight:700">₹1,030.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box" style="margin-top:14px; text-align: right;">
+      <strong>Total amount (in words):</strong>
+      <div class="small" style="margin-top:6px">INR One Thousand And Thirty Rupees Only.</div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px">
+        <!-- <h3 style="margin:0 0 8px 0;font-size:14px">HSN / Tax break-up</h3> -->
+        <table style="width:100%;font-size:13px;border-collapse:collapse">
+          <thead>
+            <tr>
+              <th class="" style="text-align:left;padding:8px;border:1px solid var(--border)">HSN/SAC</th>
+              <th class="right" style="padding:8px;border:1px solid var(--border)">Taxable Value</th>
+              <th class="right" style="padding:8px;border:1px solid var(--border)">Central Tax</th>
+              <th class="right" style="padding:8px;border:1px solid var(--border)">State/UT Tax</th>
+              <th class="right" style="padding:8px;border:1px solid var(--border)">Total Tax</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding:8px;border:1px solid var(--border)">84716060</td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)">422.88</td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)">9% 38.06</td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)">9% 38.06</td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)">76.12</td>
+            </tr>
+            <tr>
+              <td style="padding:8px;border:1px solid var(--border)">84439952</td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)">450.00</td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)">9% 40.50</td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)">9% 40.50</td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)">81.00</td>
+            </tr>
+            <tr>
+              <td style="padding:8px;border:1px solid var(--border)"><strong>TOTAL</strong></td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)"><strong>872.88</strong></td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)"><strong>78.56</strong></td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)"><strong>78.56</strong></td>
+              <td class="right" style="padding:8px;border:1px solid var(--border)"><strong>157.12</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="flex:1;min-width:260px">
+        <div class="bank">
+          <h3 style="margin:0 0 8px 0;font-size:14px">Bank Details</h3>
+          <p class="small" style="margin:4px 0"><strong>Bank:</strong> Indian Bank</p>
+          <p class="small" style="margin:4px 0"><strong>Account #:</strong> 7889330378</p>
+          <p class="small" style="margin:4px 0"><strong>IFSC Code:</strong> IDIB000P050</p>
+          <p class="small" style="margin:4px 0"><strong>Branch:</strong> PUDUKKOTTAI</p>
+        </div>
+
+        <div style="margin-top:12px;font-size:13px; text-align: center;">
+          <p style="margin:0"><strong>For IN TECH SOLUTIONS</strong></p>
+          <div style="height:46px"></div>
+          <p class="small">Authorized Signatory</p>
+        </div>
+      </div>
+    </div>
+
+   
+
+    <footer>
+      <div></div>
+      <div class="small">Generated: 27 Sep 2025</div>
+    </footer>
+  </div>
+
+  <script>
+    function downloadInvoicePdf() {
+      const invoiceElement = document.getElementById('invoice-sheet');
+      
+      // Options for html2pdf
+      const options = {
+        margin: 10,
+        filename: 'invoice-INV-33.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      // Generate the PDF
+      html2pdf().from(invoiceElement).set(options).save();
+    }
+  </script>
+</body>
+</html>

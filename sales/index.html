@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Service Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary-purple: #7B61FF;
+            --light-purple: #E6E0FF;
+            --text-color: #333;
+            --light-gray: #F5F5F5;
+            --medium-gray: #E0E0E0;
+            --dark-gray: #555;
+            --green-pass: #6BDE8C; /* Used for 'Won' or 'Resolved' */
+            --red-fail: #FF6B6B;   /* Used for 'Lost' or 'Pending' */
+            --card-blue: #E0F2F7;
+            --card-pink: #FEE7F2;
+            --card-light-blue: #E0F2FF;
+            --card-orange: #FFF0E0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-gray);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-left: 250px; /* Add padding to the body to make space for the fixed sidebar */
+            box-sizing: border-box; /* Include padding in body's total width */
+        }
+
+        .dashboard-container {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+             /* Will take up 100% of the available space after body padding */
+            display: flex; /* Make dashboard-container a flex container */
+            flex-grow: 1; /* Allow it to grow */
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            /* Fixed sidebar properties */
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh; /* Occupy full viewport height */
+            background-color: #fff; /* Ensure solid background */
+            z-index: 1000; /* Keep on top */
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05); /* Optional: subtle shadow to differentiate */
+            border-radius: 0; /* Make corners flush with viewport */
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .sidebar-header img {
+            width: 50px;
+            height: 50px;
+            /* margin-right: 10px; */
+        }
+
+        .sidebar-header span {
+            font-weight: 600;
+            font-size: 1.2em;
+            color: var(--text-color);
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 15px;
+        }
+
+        /* Adjustments for submenu parent link */
+        .sidebar-nav .has-submenu > a {
+            display: flex;
+            justify-content: space-between; /* To push arrow to the right */
+            align-items: center;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-size: 0.95em;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sidebar-nav a.active {
+            background-color: var(--primary-purple);
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .sidebar-nav a:not(.active):hover {
+            background-color: var(--light-gray);
+            color: var(--text-color);
+        }
+
+        .sidebar-nav a i {
+            margin-right: 12px;
+            font-size: 1.1em;
+        }
+
+        /* Submenu specific styles */
+        .submenu {
+            list-style: none;
+            padding: 0 0 0 25px; /* Indent submenus */
+            margin: 5px 0 0 0;
+            background-color: #f8f8f8; /* Slightly different background */
+            border-radius: 8px;
+            overflow: hidden; /* Hide content outside max-height */
+            max-height: 0; /* Hidden by default */
+            transition: max-height 0.3s ease-in-out; /* Smooth toggle */
+        }
+
+        .submenu.open {
+            max-height: 200px; /* Sufficient height to show all submenu items; adjust as needed */
+        }
+
+        .submenu li {
+            margin-bottom: 0; /* No margin between submenu items directly */
+        }
+
+        .submenu a {
+            padding: 8px 15px; /* Smaller padding for submenu items */
+            font-size: 0.9em;
+            color: var(--dark-gray);
+        }
+
+        .submenu a.active {
+            background-color: var(--light-purple); /* Different active state for submenus */
+            color: var(--primary-purple);
+        }
+
+        .submenu a:not(.active):hover {
+            background-color: var(--medium-gray);
+        }
+
+        /* Submenu toggle arrow styling */
+        .submenu-toggle-arrow {
+            margin-left: auto; /* Push to the right */
+            font-size: 0.7em;
+            transition: transform 0.3s ease;
+        }
+
+        .submenu-toggle-arrow.rotate {
+            transform: rotate(180deg);
+        }
+
+        /* Invite Friend */
+        .invite-friend {
+            background-color: var(--light-purple);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px; /* Default margin for desktop */
+        }
+
+        .invite-friend img {
+            width: 100px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .invite-friend p {
+            font-size: 0.9em;
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+        }
+
+        .invite-friend button {
+            background-color: var(--primary-purple);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .invite-friend button:hover {
+            background-color: #6a4fd1;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            padding: 25px 0 25px 25px;
+            display: flex;
+            flex-direction: column;
+            margin-left: 25px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            border-radius:10px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+
+        .top-bar h2 {
+            margin: 0;
+            font-size: 1.8em;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 8px 15px;
+            flex-grow: 1; /* Allow it to grow */
+            max-width: 280px;
+            margin-left: 20px; /* Space from H2 */
+            margin-right: 20px; /* Space from user-info */
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            flex-grow: 1;
+            font-size: 0.9em;
+            color: var(--dark-gray);
+        }
+
+        .search-box i {
+            color: var(--dark-gray);
+            margin-right: 10px;
+        }
+
+        .search-box button {
+            background-color: var(--primary-purple);
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0; /* Prevent user info from shrinking */
+        }
+
+        .user-info .notifications {
+            margin-right: 20px;
+            position: relative;
+            cursor: pointer; /* Make it clear it's clickable */
+        }
+
+        .user-info .notifications i {
+            font-size: 1.3em;
+            color: var(--dark-gray);
+        }
+
+        .user-info .notifications .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--red-fail);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.6em;
+            padding: 3px 6px;
+        }
+
+        .user-info .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+
+        .user-info .user-name {
+            font-weight: 500;
+            color: var(--text-color);
+            margin-right: 5px;
+        }
+
+        .user-info i.arrow-down {
+            font-size: 0.8em;
+            color: var(--dark-gray);
+        }
+
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            min-height: 120px;
+            justify-content: center;
+        }
+
+        .card .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .card:nth-child(1) .icon-wrapper { background-color: var(--card-light-blue); }
+        .card:nth-child(2) .icon-wrapper { background-color: var(--card-pink); }
+        .card:nth-child(3) .icon-wrapper { background-color: var(--card-blue); }
+        /* .card:nth-child(4) .icon-wrapper { background-color: var(--card-orange); } */ /* No 4th card in HTML now */
+
+        .card .icon-wrapper i {
+            font-size: 2em;
+            color: #fff; /* Icons are white in the image */
+        }
+        .card:nth-child(1) .icon-wrapper i { color: #5B89FF; } /* Specific color for Total Customers icon */
+        .card:nth-child(2) .icon-wrapper i { color: #E75F9A; } /* Specific color for Open Tickets icon */
+        .card:nth-child(3) .icon-wrapper i { color: #50B3E9; } /* Specific color for Total Sales icon */
+
+
+        .card .title {
+            font-size: 0.9em;
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+        }
+
+        .card .value {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        /* Statistics and Course Activities */
+        .stats-activities {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .statistics, .course-activities {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            flex: 1;
+        }
+
+        .statistics-header, .course-activities-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .statistics-header h3, .course-activities-header h3 {
+            margin: 0;
+            font-size: 1.1em;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .sort-by select {
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.85em;
+            color: var(--dark-gray);
+            outline: none;
+            background-color: var(--light-gray);
+            appearance: none; /* Removes default dropdown arrow */
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%237B61FF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.6-6.4H19.4c-7.8%200-13.6%206.4-13.6%2013.6s6.4%2013.6%2013.6%2013.6h254.6c7.8%200%2013.6-6.4%2013.6-13.6%200-6.8-5.4-12.8-13.6-13.6z%22%2F%3E%3Cpath%20fill%3D%22%237B61FF%22%20d%3D%22M287%20223a17.6%2017.6%200%200%200-13.6-6.4H19.4c-7.8%200-13.6%206.4-13.6%2013.6s6.4%2013.6%2013.6%2013.6h254.6c7.8%200%2013.6-6.4%2013.6-13.6%200-6.8-5.4-12.8-13.6-13.6z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow */
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 10px;
+            padding-right: 25px; /* Space for the custom arrow */
+        }
+
+        /* ---------- START BAR CHART ALIGNMENT FIX ---------- */
+        .statistics .chart-placeholder { /* This now acts as a wrapper for the entire chart visual */
+            background-color: #F8F8F8;
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            display: flex; /* Make it a flex container */
+            align-items: flex-end; /* Align content to the bottom (for bars) */
+            height: 220px; /* Set overall chart height */
+            padding-left: 5px; /* Space for y-axis labels */
+            padding-bottom: 20px; /* Space for x-axis labels */
+        }
+
+        .statistics .chart-y-axis {
+            position: static; /* Remove absolute positioning */
+            flex-shrink: 0; /* Prevent from shrinking */
+            width: 35px; /* Fixed width for Y-axis labels */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: calc(100% - 10px); /* Adjust height to fit within parent flex item, accounting for visual padding */
+            font-size: 0.75em;
+            color: var(--dark-gray);
+            text-align: right;
+            padding-right: 5px;
+            border-right: 1px solid var(--medium-gray);
+            padding-top: 8px; /* Visual alignment for top label */
+            padding-bottom: 12px; /* Visual alignment for bottom label */
+        }
+        .statistics .chart-y-axis span {
+            line-height: 1; /* Better vertical distribution */
+            height: auto; /* Let content define height */
+        }
+
+        .statistics .chart-bars-container {
+            position: static; /* Remove relative positioning */
+            left: auto; /* Remove offset */
+            width: auto; /* Let flex-grow handle width */
+            flex-grow: 1; /* Take up remaining space */
+            height: 100%; /* Fill height of parent flex item (chart-placeholder without y-axis) */
+            display: flex;
+            align-items: flex-end; /* Bars should align to bottom */
+            justify-content: space-around;
+            padding: 0 10px; /* Horizontal padding for bars */
+            box-sizing: border-box;
+            border-bottom: 1px solid var(--medium-gray); /* X-axis line */
+            padding-bottom: 1px; /* To prevent line from overlapping bars if bar heights go to 0 */
+        }
+
+        .statistics .bar-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end; /* Push bar to bottom of its item */
+            width: 30px;
+            margin: 0 5px;
+            height: 100%; /* Bar item takes full height of bar container */
+            padding-top: 5px; /* Small padding so bars don't visually touch the top */
+        }
+
+        .statistics .bar {
+            background-color: var(--primary-purple); /* Base color, will be overridden by JS */
+            border-radius: 5px 5px 0 0;
+            transition: height 0.3s ease;
+            width: 100%; /* Make bar fill its item width */
+        }
+        /* Removed specific nth-child height/color rules here for dynamic control */
+
+        .statistics .bar-label {
+            font-size: 0.8em;
+            color: var(--dark-gray);
+            margin-top: 8px; /* Space between bar and label */
+            flex-shrink: 0; /* Prevent label from shrinking */
+        }
+        /* ---------- END BAR CHART ALIGNMENT FIX ---------- */
+
+
+        .course-activities .chart-donut-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-purple) 0% 75%, var(--light-gray) 75% 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            font-weight: 600;
+            color: var(--primary-purple);
+        }
+        .course-activities .chart-donut-container::before {
+            content: '';
+            position: absolute;
+            background-color: #fff;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+        .course-activities .chart-donut-container span {
+            z-index: 1;
+        }
+
+        .course-activities .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.85em;
+            color: var(--dark-gray);
+        }
+
+        .course-activities .legend-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .course-activities .legend-item .color-box {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            margin-right: 8px;
+        }
+
+        .course-activities .legend-item:nth-child(1) .color-box { background-color: var(--primary-purple); }
+        .course-activities .legend-item:nth-child(2) .color-box { background-color: var(--light-gray); border: 1px solid var(--medium-gray);}
+
+
+        /* Database Table */
+        .database-section {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+
+            overflow-x: scroll;
+
+        }
+
+          /* Database Table */
+        .database-section::-webkit-scrollbar{
+          width: 0;
+
+        }
+
+        .database-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .database-header h3 {
+            margin: 0;
+            font-size: 1.1em;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .database-header .tabs {
+            display: flex;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        .database-header .tabs span {
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            color: var(--dark-gray);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .database-header .tabs span.active {
+            background-color: var(--primary-purple);
+            color: #fff;
+        }
+
+        .database-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+            text-align: left;
+        }
+
+        .database-table thead th {
+            text-align: left;
+            padding: 12px 10px;
+            color: var(--dark-gray);
+            font-weight: 500;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .database-table tbody tr {
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .database-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .database-table tbody td {
+            padding: 12px 10px;
+            color: var(--text-color);
+        }
+
+        .database-table .contact-info { /* Renamed from .student-info */
+            display: flex;
+            align-items: center;
+        }
+
+        .database-table .contact-info img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+
+        .database-table .status { /* Renamed from .grade */
+            font-weight: 500;
+        }
+
+        .database-table .outcome button { /* Renamed from .pass-fail button */
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .database-table .outcome .pass { /* Renamed from .pass-fail .pass */
+            background-color: var(--green-pass);
+            color: #fff;
+        }
+
+        .database-table .outcome .fail { /* Renamed from .pass-fail .fail */
+            background-color: var(--red-fail);
+            color: #fff;
+        }
+
+        /* Right Panel (Calendar & Notice Board) */
+        .right-panel {
+            width: 300px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            flex-shrink: 0; /* Prevent right panel from shrinking */
+        }
+
+        .calendar-widget, .notice-board {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 1.1em;
+        }
+
+        .calendar-header .arrow {
+            cursor: pointer;
+            font-size: 1.2em;
+            color: var(--dark-gray);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 0.85em;
+            color: var(--dark-gray);
+        }
+
+        .calendar-grid .day-name {
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            padding: 8px 0; /* Added padding for consistency */
+        }
+
+        .calendar-grid .date {
+            padding: 8px 0;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background-color 0.2s ease;
+        }
+
+        .calendar-grid .date.active {
+            background-color: var(--primary-purple);
+            color: #fff;
+            font-weight: 500;
+        }
+        .calendar-grid .date.today {
+            border: 1px solid var(--primary-purple); /* Style for today's date */
+            color: var(--primary-purple);
+            font-weight: 500;
+        }
+        .calendar-grid .date.today.active { /* If today is also selected */
+             background-color: var(--primary-purple);
+             color: #fff;
+        }
+
+        .calendar-grid .date.empty {
+            visibility: hidden;
+        }
+
+        .calendar-appointments {
+            margin-top: 20px;
+        }
+
+        .appointment-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-top: 1px solid var(--light-gray);
+        }
+        .appointment-item:first-child {
+            border-top: none;
+        }
+
+        .appointment-item .icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--light-purple);
+            margin-right: 10px;
+        }
+
+        .appointment-item .icon i {
+            color: var(--primary-purple);
+            font-size: 1.1em;
+        }
+        .appointment-item:nth-child(2) .icon {
+            background-color: #fcebeb;
+        }
+        .appointment-item:nth-child(2) .icon i {
+            color: #f06a6a;
+        }
+
+        .appointment-item .details {
+            flex-grow: 1;
+        }
+
+        .appointment-item .details .name {
+            font-weight: 500;
+            color: var(--text-color);
+            font-size: 0.9em;
+            line-height: 1.3; /* Ensure proper line height */
+        }
+
+        .appointment-item .details .time {
+            font-size: 0.8em;
+            color: var(--dark-gray);
+        }
+
+        /* Notice Board */
+        .notice-board h3 {
+            margin: 0 0 20px 0;
+            font-size: 1.1em;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .notice-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .notice-item .icon-box {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--light-gray);
+            flex-shrink: 0;
+        }
+        .notice-item:nth-child(1) .icon-box { background-color: #FFF3EB; }
+        .notice-item:nth-child(2) .icon-box { background-color: #EBF8FF; }
+        .notice-item:nth-child(3) .icon-box { background-color: #EBF7F2; }
+        .notice-item:nth-child(4) .icon-box { background-color: #F8EBFF; }
+
+
+        .notice-item .icon-box i {
+            font-size: 1.3em;
+            color: var(--dark-gray);
+        }
+        .notice-item:nth-child(1) .icon-box i { color: #FFA168; } /* Bullhorn */
+        .notice-item:nth-child(2) .icon-box i { color: #51ACEB; } /* Arrow repeat */
+        .notice-item:nth-child(3) .icon-box i { color: #51C692; } /* Lightbulb */
+        .notice-item:nth-child(4) .icon-box i { color: #B370FF; } /* Award */
+
+
+        .notice-item .content {
+            flex-grow: 1;
+        }
+
+        .notice-item .content .title {
+            font-weight: 500;
+            color: var(--text-color);
+            font-size: 0.9em;
+            line-height: 1.3;
+        }
+
+        .notice-item .content .author {
+            font-size: 0.75em;
+            color: var(--dark-gray);
+        }
+
+        /* Font Awesome for Icons - CDN */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css');
+        /* NEW: Bootstrap Icons CDN */
+        @import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+
+
+        /* NEW: Menu toggle button for mobile */
+        .menu-toggle {
+            display: none; /* Hidden by default on desktop */
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--text-color);
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        .menu-toggle:hover {
+            background-color: var(--medium-gray);
+        }
+
+        /* NEW: Overlay for when sidebar is open on mobile */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1001; /* Below sidebar, above main content */
+            display: none; /* Hidden by default */
+        }
+
+        /* NEW: Notification Slider */
+        .notification-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1002; /* Below notification slider, above main content/sidebar overlay */
+            display: none; /* Hidden by default */
+        }
+
+        .notification-slider {
+            position: fixed;
+            top: 0;
+            right: -320px; /* Initially hidden off-screen */
+            width: 320px; /* Width of the slider */
+            height: 100vh;
+            background-color: #fff;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1003; /* Higher than sidebar and its overlay */
+            transition: right 0.3s ease-out;
+            display: flex;
+            flex-direction: column;
+            padding: 25px 20px;
+            box-sizing: border-box;
+        }
+
+        .notification-slider.open {
+            right: 0; /* Slide in */
+        }
+
+        .notification-slider .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .notification-slider .slider-header h3 {
+            margin: 0;
+            font-size: 1.2em;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .notification-slider .close-slider {
+            font-size: 1.1em;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .notification-slider .close-slider:hover {
+            color: var(--red-fail);
+        }
+
+        .notification-slider .slider-content {
+            flex-grow: 1;
+            overflow-y: auto; /* Enable scrolling for many notifications */
+        }
+        .notification-slider .slider-content::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        .notification-item-slider {
+            display: flex;
+            align-items: flex-start; /* Align icon and text at the top */
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        .notification-item-slider:last-child {
+            border-bottom: none;
+        }
+        .notification-item-slider.read {
+            opacity: 0.7; /* Dim read notifications */
+        }
+
+        .notification-item-slider .icon-box {
+            width: 40px;
+            height: 40px;
+            min-width: 40px; /* Prevent shrinking */
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--light-purple); /* Default color */
+            margin-right: 12px;
+        }
+        .notification-item-slider .icon-box i {
+            font-size: 1.2em;
+            color: var(--primary-purple); /* Default icon color */
+        }
+        /* Specific colors for example notifications */
+        .notification-item-slider:nth-child(2) .icon-box { background-color: #fcebeb; }
+        .notification-item-slider:nth-child(2) .icon-box i { color: #f06a6a; }
+        .notification-item-slider:nth-child(3) .icon-box { background-color: #E0F2F7; }
+        .notification-item-slider:nth-child(3) .icon-box i { color: #50B3E9; }
+        .notification-item-slider:nth-child(4) .icon-box { background-color: #F8EBFF; }
+        .notification-item-slider:nth-child(4) .icon-box i { color: #B370FF; }
+        .notification-item-slider:nth-child(5) .icon-box { background-color: #EBF7F2; }
+        .notification-item-slider:nth-child(5) .icon-box i { color: #6BDE8C; }
+
+        .notification-item-slider .details {
+            flex-grow: 1;
+        }
+        .notification-item-slider .details .title {
+            font-weight: 500;
+            color: var(--text-color);
+            font-size: 0.9em;
+            line-height: 1.3;
+            margin-bottom: 3px;
+        }
+        .notification-item-slider .details .time {
+            font-size: 0.75em;
+            color: var(--dark-gray);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1200px) {
+            body {
+                padding-left: 0; /* Remove desktop padding */
+                overflow-x: hidden; /* Prevent horizontal scroll due to sidebar sliding */
+            }
+            .dashboard-container {
+                flex-direction: column;
+                max-width: 100%; /* Full width */
+                margin: 0; /* No margin */
+            }
+
+            /* Sidebar changes for mobile (fixed and hidden by default) */
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: -250px; /* Hide sidebar off-screen */
+                width: 250px; /* Explicit width for fixed sidebar */
+                height: 100vh;
+                z-index: 1002; /* Higher than overlay */
+                box-shadow: 2px 0 15px rgba(0, 0, 0, 0.2);
+                transition: left 0.3s ease-out; /* Smooth slide-in/out animation */
+                flex-direction: column; /* Ensure vertical stacking for fixed sidebar */
+                justify-content: space-between; /* Push invite-friend to bottom */
+                padding-top: 25px;
+                padding-bottom: 25px; /* Add bottom padding */
+                box-sizing: border-box; /* Include padding in height calculation */
+                background-color: #fff; /* Explicitly set background */
+            }
+
+            /* Class added by JS when sidebar is open */
+            html.sidebar-open .sidebar {
+                left: 0; /* Slide in */
+            }
+            html.sidebar-open .overlay {
+                display: block; /* Show overlay */
+            }
+            html.sidebar-open body {
+                 overflow: hidden; /* Prevent body scroll when sidebar is open */
+            }
+
+            .sidebar-header {
+                margin-bottom: 40px; /* Restore desktop margin */
+            }
+            .sidebar-nav ul {
+                flex-direction: column; /* Stack nav items vertically */
+                gap: 0; /* Remove horizontal gap */
+                justify-content: flex-start; /* Align to start */
+                margin-bottom: 25px; /* Add margin below nav */
+            }
+            .sidebar-nav li {
+                 /* Full width for nav items */
+                margin-bottom: 15px; /* Restore desktop margin for li */
+            }
+            .sidebar-nav a {
+                justify-content: flex-start; /* Align text to left */
+                margin: 0; /* Remove any previous mobile margin */
+                padding: 12px 15px; /* Restore desktop padding */
+            }
+            .invite-friend {
+                margin-top: auto; /* Push to bottom when sidebar is column flex container */
+                padding: 20px; /* Restore desktop padding */
+            }
+
+            /* Top bar adjustments for mobile */
+            .top-bar {
+                flex-wrap: wrap; /* Allow items to wrap */
+                justify-content: flex-start; /* Align to start */
+                align-items: center; /* Vertically align items */
+                gap: 15px; /* Add spacing between items */
+                padding: 15px; /* Keep consistent padding */
+            }
+            .menu-toggle {
+                display: flex; /* Show the toggle button */
+                order: 0; /* First item */
+                margin-right: 0; /* Reset margin */
+                align-items: center; /* Vertically center icon */
+                justify-content: center; /* Horizontally center icon */
+                height: 40px; /* Make it same height as avatar */
+                width: 40px; /* Make it square */
+                padding: 0; /* Remove padding */
+            }
+            .top-bar h2 {
+                order: 1; /* Second item */
+                margin: 0; /* Reset margin */
+                flex-grow: 1; /* Take up available space */
+                text-align: left; /* Align to left */
+            }
+            .user-info {
+                order: 2; /* Third item */
+                margin-left: auto; /* Push user info to the right */
+                justify-content: flex-end; /* Align user info contents to the right */
+            }
+            .search-box {
+                order: 3; /* Fourth item, pushed to new line */
+                 /* Take full width */
+                margin-top: 15px; /* Create space from row above */
+                margin-left: 0; /* Reset margins */
+                margin-right: 0;
+                max-width: none; /* Allow full width */
+            }
+
+            .main-content {
+                padding: 20px; /* Adjust padding for mobile */
+                margin-left: 0; /* Remove left margin */
+            }
+            .right-panel {
+
+                border-left: none;
+                border-top: 1px solid var(--medium-gray);
+                padding: 20px;
+                width: 90%;
+            }
+        }
+
+        /* NEW: Responsive adjustments for stacking Statistics and Course Activities */
+        @media (max-width: 992px) {
+            .stats-activities {
+                flex-direction: column; /* Stack statistics and course activities vertically */
+            }
+            .statistics,
+            .course-activities {
+                flex: none; /* Remove flex-grow to allow them to take full width */
+                 /* Ensure they take full width */
+            }
+            .right-panel {
+                width: auto; /* Allow it to take available width */
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Adjustments for even smaller screens if necessary, e.g., if top-bar items still don't fit */
+            /* Current setup should handle this fairly well due to flex-wrap and order */
+            .sidebar-nav li {
+                margin-bottom: 10px; /* Slightly reduce margin */
+            }
+            .top-bar {
+                padding: 10px; /* Slightly less padding */
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+            .top-bar h2 {
+                font-size: 1.5em; /* Smaller heading */
+            }
+            .search-box {
+                padding: 6px 10px; /* Smaller search box */
+                display: none;
+            }
+            .user-info .notifications {
+                margin-right: 15px;
+            }
+            .user-info .avatar {
+                width: 35px;
+                height: 35px;
+            }
+            .user-info .user-name {
+                display: none; /* Hide user name on very small screens */
+            }
+            .user-info i.arrow-down {
+                margin-left: 5px; /* Adjust arrow position */
+            }
+            .dashboard-cards {
+                grid-template-columns: 1fr; /* Stack cards on very small screens if they become too cramped */
+            }
+            .card {
+                min-height: 100px;
+                padding: 15px;
+            }
+            .card .icon-wrapper {
+                width: 50px;
+                height: 50px;
+            }
+            .card .icon-wrapper i {
+                font-size: 1.8em;
+            }
+            .card .value {
+                font-size: 1.5em;
+            }
+            .database-table {
+                font-size: 0.85em; /* Smaller font for table */
+            }
+            .database-table thead th,
+            .database-table tbody td {
+                padding: 10px 8px; /* Smaller table padding */
+            }
+
+            /* Responsive Adjustments for Notification Slider */
+            .notification-slider {
+                width: 280px; /* Slightly narrower on smaller mobiles */
+                right: -280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+             .notification-slider {
+                width: 100vw; /* Take full width on very small screens */
+                right: -100vw;
+            }
+        }
+
+        /* Adjustments for when notification slider is open */
+        html.notification-slider-open body {
+             overflow: hidden; /* Prevent body scroll when slider is open */
+        }
+        html.notification-slider-open .notification-overlay {
+            display: block; /* Show overlay */
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div> <!-- Existing sidebar overlay -->
+    <div class="notification-overlay"></div> <!-- NEW: Notification slider overlay -->
+
+    <div class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                <img src="assets/img/logo/logo.png" alt="Logo">
+                <span>Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active"><i class="bi bi-house-door-fill"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="bi bi-graph-up"></i> Overview</a></li>
+
+                    <!-- Submenu for Customers -->
+                    <li class="has-submenu">
+                        <a href="#">
+                            <span><i class="bi bi-person-lines-fill"></i> Customers</span>
+                            <i class="bi bi-chevron-down submenu-toggle-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#"><i class="bi bi-people"></i> All Customers</a></li>
+                            <li><a href="#"><i class="bi bi-person-badge"></i> My Customers</a></li>
+                            <li><a href="#"><i class="bi bi-person-add"></i> Add New Customer</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Submenu for Deals -->
+                    <li class="has-submenu">
+                        <a href="#">
+                            <span><i class="bi bi-currency-dollar"></i> Deals</span>
+                            <i class="bi bi-chevron-down submenu-toggle-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#"><i class="bi bi-card-list"></i> All Deals</a></li>
+                            <li><a href="#"><i class="bi bi-hourglass-split"></i> Open Deals</a></li>
+                            <li><a href="#"><i class="bi bi-plus-circle"></i> New Opportunity</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="#"><i class="bi bi-person-workspace"></i> Agents</a></li>
+                    <li><a href="#"><i class="bi bi-clipboard-data"></i> Reports</a></li>
+                    <li><a href="#"><i class="bi bi-graph-up-arrow"></i> Analytics</a></li>
+                    <li><a href="#"><i class="bi bi-info-circle"></i> Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- Removed the 'Invite Friend' section as it wasn't in the provided sidebar HTML and can be added back if needed. -->
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="bi bi-list"></i>
+                </div>
+                <!-- <h2>Dashboard</h2> -->
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search">
+                </div>
+                <div class="user-info">
+                    <div class="notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="badge">4</span>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User Avatar" class="avatar">
+                    <span class="user-name">Sarah Connor</span>
+                    <i class="bi bi-chevron-down arrow-down"></i>
+                </div>
+            </div>
+
+            <!-- Dashboard Cards -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="icon-wrapper"><i class="bi bi-people-fill"></i></div>
+                    <div class="title">Total Customers</div>
+                    <div class="value">850</div>
+                </div>
+                <div class="card">
+                    <div class="icon-wrapper"><i class="bi bi-ticket-detailed"></i></div>
+                    <div class="title">Open Tickets</div>
+                    <div class="value">45</div>
+                </div>
+                <div class="card">
+                    <div class="icon-wrapper"><i class="bi bi-currency-dollar"></i></div>
+                    <div class="title">Total Sales</div>
+                    <div class="value">₹ 12000</div>
+                </div>
+            </div>
+
+            <!-- Sales Performance & Customer Satisfaction -->
+            <div class="stats-activities">
+                <div class="statistics">
+                    <div class="statistics-header">
+                        <h3>Sales Performance</h3>
+                        <div class="sort-by">
+                            <select>
+                                <option>Yearly</option>
+                                <option>Monthly</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-placeholder">
+                        <div class="chart-y-axis">
+                            <span>₹ 800</span>
+                            <span>₹ 600</span>
+                            <span>₹ 400</span>
+                            <span>₹ 200</span>
+                            <span>₹ 0</span>
+                        </div>
+                        <div class="chart-bars-container">
+                            <div class="bar-item">
+                                <div class="bar"></div>
+                                <div class="bar-label"></div> <!-- Label will be set by JS -->
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar"></div>
+                                <div class="bar-label"></div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar"></div>
+                                <div class="bar-label"></div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar"></div>
+                                <div class="bar-label"></div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar"></div>
+                                <div class="bar-label"></div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar"></div>
+                                <div class="bar-label"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-activities">
+                    <div class="course-activities-header">
+                        <h3>Customer Satisfaction</h3>
+                    </div>
+                    <div class="chart-donut-container">
+                        <span>75%</span>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="color-box"></div> Satisfied
+                        </div>
+                        <div class="legend-item">
+                            <div class="color-box"></div> Unsatisfied
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Interactions Table -->
+            <div class="database-section">
+                <div class="database-header">
+                    <h3>Recent Interactions</h3>
+                    <div class="tabs">
+                        <span class="active">Leads</span>
+                        <span>Tickets</span>
+                        <span>Deals</span>
+                    </div>
+                </div>
+                <table class="database-table">
+                    <thead>
+                        <tr>
+                            <th>Contact Name</th>
+                            <th>Value/ID</th>
+                            <th>Last Activity</th>
+                            <th>Status</th>
+                            <th>Outcome</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="contact-info">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe">
+                                    <span>John Doe</span>
+                                </div>
+                            </td>
+                            <td>₹5,000</td>
+                            <td>2022-10-12</td>
+                            <td class="status">High Priority</td>
+                            <td class="outcome"><button class="pass">Won</button></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="contact-info">
+                                    <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="Jane Smith">
+                                    <span>Jane Smith</span>
+                                </div>
+                            </td>
+                            <td>#00123</td>
+                            <td>2022-10-12</td>
+                            <td class="status">In Progress</td>
+                            <td class="outcome"><button class="pass">Resolved</button></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="contact-info">
+                                    <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Robert Brown">
+                                    <span>Robert Brown</span>
+                                </div>
+                            </td>
+                            <td>₹1,500</td>
+                            <td>2022-10-12</td>
+                            <td class="status">Low Priority</td>
+                            <td class="outcome"><button class="fail">Lost</button></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="contact-info">
+                                    <img src="https://randomuser.me/api/portraits/men/78.jpg" alt="Alice Johnson">
+                                    <span>Alice Johnson</span>
+                                </div>
+                            </td>
+                            <td>#00124</td>
+                            <td>2022-10-12</td>
+                            <td class="status">Escalated</td>
+                            <td class="outcome"><button class="fail">Pending</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Right Panel (Calendar & Team Announcements) -->
+        <div class="right-panel">
+            <div class="calendar-widget">
+                <div class="calendar-header">
+                    <i class="bi bi-chevron-left arrow" id="prevMonth"></i>
+                    <span id="monthYearDisplay">January 2022</span>
+                    <i class="bi bi-chevron-right arrow" id="nextMonth"></i>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <span class="day-name">Sat</span>
+                    <span class="day-name">Sun</span>
+                    <span class="day-name">Mon</span>
+                    <span class="day-name">Tue</span>
+                    <span class="day-name">Wed</span>
+                    <span class="day-name">Thu</span>
+                    <span class="day-name">Fri</span>
+                    <!-- Dynamic dates will be appended here -->
+                </div>
+                <div class="calendar-appointments">
+                    <div class="appointment-item">
+                        <div class="icon"><i class="bi bi-telephone-fill"></i></div>
+                        <div class="details">
+                            <div class="name" id="appointmentName">Client Call: (Select a date)</div>
+                            <div class="time">10 AM - 12 PM</div>
+                        </div>
+                    </div>
+                    <div class="appointment-item">
+                        <div class="icon"><i class="bi bi-laptop"></i></div>
+                        <div class="details">
+                            <div class="name">Demo: New Software</div>
+                            <div class="time">1 PM - 3 PM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notice-board">
+                <h3>Team Announcements</h3>
+                <div class="notice-item">
+                    <div class="icon-box"><i class="bi bi-bullhorn"></i></div>
+                    <div class="content">
+                        <div class="title">Q4 Sales Target Review Meeting</div>
+                        <div class="author">By - Sarah Connor</div>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="icon-box"><i class="bi bi-arrow-repeat"></i></div>
+                    <div class="content">
+                        <div class="title">Updated Service Process Guidelines</div>
+                        <div class="author">By - Mark Agent</div>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="icon-box"><i class="bi bi-lightbulb"></i></div>
+                    <div class="content">
+                        <div class="title">New Product Feature Training</div>
+                        <div class="author">By - Team Lead</div>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="icon-box"><i class="bi bi-award"></i></div>
+                    <div class="content">
+                        <div class="title">Top Performer of the Month</div>
+                        <div class="author">By - Management</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Notification Slider HTML -->
+    <div class="notification-slider" id="notificationSlider">
+        <div class="slider-header">
+            <h3>Notifications</h3>
+            <i class="bi bi-x-lg close-slider" id="closeNotificationSlider"></i>
+        </div>
+        <div class="slider-content">
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-person-fill-add"></i></div>
+                <div class="details">
+                    <div class="title">New customer, John Doe, added!</div>
+                    <div class="time">5 mins ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-ticket-detailed"></i></div>
+                <div class="details">
+                    <div class="title">Ticket #00125 assigned to you.</div>
+                    <div class="time">1 hour ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-currency-dollar"></i></div>
+                <div class="details">
+                    <div class="title">Deal with ABC Corp closed.</div>
+                    <div class="time">Yesterday</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-calendar-event"></i></div>
+                <div class="details">
+                    <div class="title">Meeting with Project Team at 3 PM.</div>
+                    <div class="time">Today</div>
+                </div>
+            </div>
+            <div class="notification-item-slider read">
+                <div class="icon-box"><i class="bi bi-check-circle"></i></div>
+                <div class="details">
+                    <div class="title">Your report was approved.</div>
+                    <div class="time">2 days ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-bullseye"></i></div>
+                <div class="details">
+                    <div class="title">Sales target achieved for this month!</div>
+                    <div class="time">3 days ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider read">
+                <div class="icon-box"><i class="bi bi-chat-text"></i></div>
+                <div class="details">
+                    <div class="title">New message from Support Team.</div>
+                    <div class="time">1 week ago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menuToggle');
+            const htmlElement = document.querySelector('html');
+            const sidebarOverlay = document.querySelector('.overlay'); // Renamed for clarity
+            const hasSubmenus = document.querySelectorAll('.has-submenu');
+
+            // --- Notification Slider Elements ---
+            const notificationIcon = document.querySelector('.user-info .notifications i'); // The bell icon
+            const notificationSlider = document.getElementById('notificationSlider');
+            const notificationSliderOverlay = document.querySelector('.notification-overlay');
+            const closeNotificationSliderBtn = document.getElementById('closeNotificationSlider');
+
+            // --- Mobile Sidebar Toggle ---
+            if (menuToggle && htmlElement && sidebarOverlay) {
+                menuToggle.addEventListener('click', () => {
+                    htmlElement.classList.toggle('sidebar-open');
+                    // Close notification slider if sidebar is opened
+                    if (htmlElement.classList.contains('sidebar-open')) {
+                        htmlElement.classList.remove('notification-slider-open');
+                        notificationSlider.classList.remove('open'); // Ensure actual slider also closes
+                    }
+                });
+
+                sidebarOverlay.addEventListener('click', () => {
+                    htmlElement.classList.remove('sidebar-open');
+                });
+            }
+
+            // --- Notification Slider Toggle Logic ---
+            function toggleNotificationSlider() {
+                htmlElement.classList.toggle('notification-slider-open');
+                notificationSlider.classList.toggle('open'); // Toggle the 'open' class on the slider itself
+
+                // Close sidebar if notification slider is opened
+                if (htmlElement.classList.contains('notification-slider-open')) {
+                    htmlElement.classList.remove('sidebar-open');
+                }
+            }
+
+            if (notificationIcon && notificationSlider && notificationSliderOverlay && closeNotificationSliderBtn) {
+                notificationIcon.addEventListener('click', toggleNotificationSlider);
+                notificationSliderOverlay.addEventListener('click', toggleNotificationSlider);
+                closeNotificationSliderBtn.addEventListener('click', toggleNotificationSlider);
+            }
+
+            // --- Submenu Toggle ---
+            hasSubmenus.forEach(item => {
+                const link = item.querySelector('a');
+                const submenu = item.querySelector('.submenu');
+                const arrow = item.querySelector('.submenu-toggle-arrow');
+
+                if (link && submenu && arrow) {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+
+                        // Close other open submenus
+                        hasSubmenus.forEach(otherItem => {
+                            if (otherItem !== item) {
+                                const otherSubmenu = otherItem.querySelector('.submenu');
+                                const otherArrow = otherItem.querySelector('.submenu-toggle-arrow');
+                                if (otherSubmenu && otherArrow && otherSubmenu.classList.contains('open')) {
+                                    otherSubmenu.classList.remove('open');
+                                    otherArrow.classList.remove('rotate');
+                                }
+                            }
+                        });
+
+                        // Toggle current submenu
+                        submenu.classList.toggle('open');
+                        arrow.classList.toggle('rotate');
+                    });
+                }
+            });
+
+            // --- Sales Performance Chart Logic ---
+            function renderSalesPerformanceChart() {
+                // Sample sales data (in thousands of dollars)
+                const salesData = [200, 400, 280, 600, 480, 700];
+                const years = [2017, 2018, 2019, 2020, 2021, 2022];
+
+                // The max value represented by the chart's Y-axis is ₹800K
+                const maxChartValue = 800;
+
+                const barItems = document.querySelectorAll('.statistics .bar-item');
+
+                barItems.forEach((item, index) => {
+                    if (index < salesData.length) {
+                        const bar = item.querySelector('.bar');
+                        const label = item.querySelector('.bar-label');
+                        const salesValue = salesData[index];
+                        const year = years[index];
+
+                        // Calculate height as a percentage of the max chart value
+                        const heightPercentage = (salesValue / maxChartValue) * 100;
+                        bar.style.height = `${heightPercentage}%`;
+
+                        // Set bar color: primary-purple for 2020, light-purple for others
+                        if (year === 2020) {
+                            bar.style.backgroundColor = 'var(--primary-purple)';
+                        } else {
+                            bar.style.backgroundColor = 'var(--light-purple)';
+                        }
+
+                        label.textContent = year;
+                    }
+                });
+            }
+            renderSalesPerformanceChart(); // Call to render the chart on load
+
+            // --- Dynamic Calendar Logic ---
+            const monthYearDisplay = document.getElementById('monthYearDisplay');
+            const prevMonthBtn = document.getElementById('prevMonth');
+            const nextMonthBtn = document.getElementById('nextMonth');
+            const calendarGrid = document.getElementById('calendarGrid');
+            const appointmentName = document.getElementById('appointmentName');
+
+            let currentDate = new Date(); // Tracks the currently displayed month/year
+            let selectedDate = new Date(); // Tracks the explicitly selected date
+            selectedDate.setHours(0, 0, 0, 0); // Clear time for accurate comparison
+
+            function renderCalendar() {
+                const year = currentDate.getFullYear();
+                const month = currentDate.getMonth(); // 0-indexed month
+
+                // Update month and year display
+                const options = { year: 'numeric', month: 'long' };
+                monthYearDisplay.textContent = currentDate.toLocaleDateString('en-US', options);
+
+                // Clear previous dates (but keep day names)
+                const existingDates = calendarGrid.querySelectorAll('.date');
+                existingDates.forEach(dateSpan => dateSpan.remove());
+
+                // --- Calculate calendar layout ---
+                const firstDayOfMonth = new Date(year, month, 1).getDay(); // 0 = Sun, 1 = Mon, ..., 6 = Sat
+                const daysInMonth = new Date(year, month + 1, 0).getDate(); // Last day of current month
+
+                 // Current setup: Sat, Sun, Mon, Tue, Wed, Thu, Fri
+                 // JS getDay():     6,   0,   1,   2,   3,   4,   5
+
+                 // Desired startDayOffset for 'Sat' column being index 0:
+                 // If getDay() is 6 (Sat) -> offset 0
+                 // If getDay() is 0 (Sun) -> offset 1
+                 // If getDay() is 1 (Mon) -> offset 2
+                 // ...
+                 // If getDay() is 5 (Fri) -> offset 6
+                 let startDayOffset = (firstDayOfMonth === 6) ? 0 : firstDayOfMonth + 1;
+
+
+                // Fill leading empty days
+                for (let i = 0; i < startDayOffset; i++) {
+                    const emptySpan = document.createElement('span');
+                    emptySpan.classList.add('date', 'empty');
+                    calendarGrid.appendChild(emptySpan);
+                }
+
+                // Fill days of the month
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateSpan = document.createElement('span');
+                    dateSpan.classList.add('date');
+                    dateSpan.textContent = day;
+
+                    const currentDay = new Date(year, month, day);
+                    currentDay.setHours(0, 0, 0, 0); // Clear time for accurate comparison
+
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+
+                    // Highlight today's date
+                    if (currentDay.getTime() === today.getTime()) {
+                        dateSpan.classList.add('today');
+                    }
+
+                    // Highlight the selected date
+                    if (selectedDate && currentDay.getTime() === selectedDate.getTime()) {
+                        dateSpan.classList.add('active');
+                    }
+
+                    dateSpan.addEventListener('click', () => {
+                        // Remove 'active' class from previously selected date
+                        const currentActive = calendarGrid.querySelector('.date.active');
+                        if (currentActive) {
+                            currentActive.classList.remove('active');
+                        }
+                        // Add 'active' class to the clicked date
+                        dateSpan.classList.add('active');
+                        selectedDate = currentDay; // Update the selected date
+                        updateAppointmentsDisplay(selectedDate);
+                    });
+                    calendarGrid.appendChild(dateSpan);
+                }
+            }
+
+            function updateAppointmentsDisplay(date) {
+                if (appointmentName && date) {
+                    const options = { weekday: 'long', month: 'long', day: 'numeric' };
+                    appointmentName.textContent = `Client Call Scheduled for ${date.toLocaleDateString('en-US', options)}`;
+                } else if (appointmentName) {
+                    appointmentName.textContent = `Client Call: (Select a date)`;
+                }
+            }
+
+            // Event Listeners for month navigation
+            prevMonthBtn.addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+
+            nextMonthBtn.addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+
+            // Initial render of the calendar and appointments display
+            renderCalendar();
+            updateAppointmentsDisplay(selectedDate); // Display appointments for today initially
+        });
+    </script>
+</body>
+</html>
