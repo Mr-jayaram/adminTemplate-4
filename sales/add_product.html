@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Product - Sales & Service Dashboard</title>
+    <!-- Bootstrap Icons CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" >
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="notification-overlay"></div>
+
+    <div class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                <img src="https://via.placeholder.com/50" alt="Logo"> <!-- Placeholder image -->
+                <span>Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="index.html"><i class="bi bi-house-door-fill"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="bi bi-graph-up"></i> Overview</a></li>
+
+                    <li class="has-submenu">
+                        <a href="#">
+                            <span><i class="bi bi-person-lines-fill"></i> Customers</span>
+                            <i class="bi bi-chevron-down submenu-toggle-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#"><i class="bi bi-people"></i> All Customers</a></li>
+                            <li><a href="#"><i class="bi bi-person-badge"></i> My Customers</a></li>
+                            <li><a href="#"><i class="bi bi-person-add"></i> Add New Customer</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-submenu">
+                        <a href="#">
+                            <span><i class="bi bi-currency-dollar"></i> Deals</span>
+                            <i class="bi bi-chevron-down submenu-toggle-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#"><i class="bi bi-card-list"></i> All Deals</a></li>
+                            <li><a href="#"><i class="bi bi-hourglass-split"></i> Open Deals</a></li>
+                            <li><a href="#"><i class="bi bi-plus-circle"></i> New Opportunity</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-submenu">
+                        <a href="#">
+                            <span><i class="bi bi-box-seam"></i> Products</span>
+                            <i class="bi bi-chevron-down submenu-toggle-arrow rotate"></i> <!-- 'rotate' for open arrow -->
+                        </a>
+                        <ul class="submenu open"> <!-- 'open' to show submenu by default -->
+                            <li><a href="#"><i class="bi bi-grid"></i> All Products</a></li>
+                            <li><a href="add_product.html" class="active"><i class="bi bi-plus-square"></i> Add New Product</a></li>
+                            <li><a href="#"><i class="bi bi-pencil-square"></i> Manage Products</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="#"><i class="bi bi-person-workspace"></i> Agents</a></li>
+                    <li><a href="#"><i class="bi bi-clipboard-data"></i> Reports</a></li>
+                    <li><a href="#"><i class="bi bi-graph-up-arrow"></i> Analytics</a></li>
+                    <li><a href="#"><i class="bi bi-info-circle"></i> Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content Wrapper -->
+    <div class="dashboard-container container-fluid p-3">
+        <!-- Main content row -->
+        <div class="row g-4 m-0">
+            <!-- Main Content Area - takes 12 cols on small, 9 on extra-large screens -->
+            <div class="main-content col-12 ">
+                <div class="top-bar d-flex align-items-center flex-wrap p-3">
+                    <!-- Menu Toggle (visible on non-xl, hidden on xl) -->
+                    <div class="menu-toggle me-3 d-xl-none" id="menuToggle">
+                        <i class="bi bi-list"></i>
+                    </div>
+
+                    <!-- Container for search box - order changes for responsiveness -->
+                    <div class="d-flex flex-grow-1 align-items-center order-2 order-xl-1">
+                        <div class="search-box me-xl-0 flex-grow-1">
+                            <i class="bi bi-search"></i>
+                            <input type="text" placeholder="Search">
+                        </div>
+                    </div>
+
+                    <!-- User Info (always on the right, order changes for responsiveness) -->
+                    <div class="user-info d-flex align-items-center ms-auto order-1 order-xl-2">
+                        <div class="notifications me-3">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge">4</span>
+                        </div>
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User Avatar" class="avatar me-2">
+                        <span class="user-name d-none d-md-block me-1">Sarah Connor</span>
+                        <i class="bi bi-chevron-down arrow-down"></i>
+                    </div>
+                </div>
+
+                <!-- ADD PRODUCT FORM SECTION -->
+                <div class="product-form-section">
+                    <div class="form-header">
+                        <h3>Add New Product</h3>
+                    </div>
+                    <form>
+                        <div class="row">
+                            <div class="col-md-4 form-group">
+                                <label for="productName" class="form-label">Product Name</label>
+                                <input type="text" class="form-control" id="productName" placeholder="Enter product name" required>
+                            </div>
+                            <div class="col-md-4 form-group">
+                                <label for="category" class="form-label">Category</label>
+                                <select class="form-select" id="category" required>
+                                    <option selected disabled value="">Choose...</option>
+                                    <option>Electronics</option>
+                                    <option>Home Appliances</option>
+                                    <option>Gadgets</option>
+                                    <option>Services</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                       
+                            <div class="col-md-4 form-group">
+                                <label for="sku" class="form-label">SKU (Stock Keeping Unit)</label>
+                                <input type="text" class="form-control" id="sku" placeholder="e.g., SKU-PROD-001">
+                            </div>
+                            <div class="col-md-4 form-group">
+                                <label for="price" class="form-label">Price (₹)</label>
+                                <input type="number" class="form-control" id="price" placeholder="e.g., 1999.00" step="0.01" min="0" required>
+                            </div>
+                       
+                            <div class="col-md-4 form-group">
+                                <label for="quantity" class="form-label">Quantity in Stock</label>
+                                <input type="number" class="form-control" id="quantity" placeholder="e.g., 100" min="0" required>
+                            </div>
+                            <div class="col-md-4 form-group">
+                                <label for="productImage" class="form-label">Product Image</label>
+                                <input class="form-control" type="file" id="productImage">
+                                <small class="text-muted">Max file size 2MB</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" rows="4" placeholder="Provide a detailed description of the product"></textarea>
+                        </div>
+
+                        <div class="form-group form-check">
+                            <input type="checkbox" class="form-check-input" id="availableForSale" checked>
+                            <label class="form-check-label" for="availableForSale">Available for Sale</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mt-3">Add Product</button>
+                    </form>
+                </div>
+                <!-- END ADD PRODUCT FORM SECTION -->
+
+            </div>
+
+            
+        </div>
+    </div>
+
+    <div class="notification-slider" id="notificationSlider">
+        <div class="slider-header">
+            <h3>Notifications</h3>
+            <i class="bi bi-x-lg close-slider" id="closeNotificationSlider"></i>
+        </div>
+        <div class="slider-content">
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-person-fill-add"></i></div>
+                <div class="details">
+                    <div class="title">New customer, John Doe, added!</div>
+                    <div class="time">5 mins ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-ticket-detailed"></i></div>
+                <div class="details">
+                    <div class="title">Ticket #00125 assigned to you.</div>
+                    <div class="time">1 hour ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-currency-dollar"></i></div>
+                <div class="details">
+                    <div class="title">Deal with ABC Corp closed.</div>
+                    <div class="time">Yesterday</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-calendar-event"></i></div>
+                <div class="details">
+                    <div class="title">Meeting with Project Team at 3 PM.</div>
+                    <div class="time">Today</div>
+                </div>
+            </div>
+            <div class="notification-item-slider read">
+                <div class="icon-box"><i class="bi bi-check-circle"></i></div>
+                <div class="details">
+                    <div class="title">Your report was approved.</div>
+                    <div class="time">2 days ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-bullseye"></i></div>
+                <div class="details">
+                    <div class="title">Sales target achieved for this month!</div>
+                    <div class="time">3 days ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider read">
+                <div class="icon-box"><i class="bi bi-chat-text"></i></div>
+                <div class="details">
+                    <div class="title">New message from Support Team.</div>
+                    <div class="time">1 week ago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menuToggle');
+            const htmlElement = document.querySelector('html');
+            const sidebarOverlay = document.querySelector('.overlay');
+            const hasSubmenus = document.querySelectorAll('.has-submenu');
+
+            const notificationIcon = document.querySelector('.user-info .notifications i');
+            const notificationSlider = document.getElementById('notificationSlider');
+            const notificationSliderOverlay = document.querySelector('.notification-overlay');
+            const closeNotificationSliderBtn = document.getElementById('closeNotificationSlider');
+
+            // --- Mobile Sidebar Toggle ---
+            if (menuToggle && htmlElement && sidebarOverlay) {
+                menuToggle.addEventListener('click', () => {
+                    htmlElement.classList.toggle('sidebar-open');
+                    if (htmlElement.classList.contains('sidebar-open')) {
+                        htmlElement.classList.remove('notification-slider-open');
+                        notificationSlider.classList.remove('open');
+                    }
+                });
+
+                sidebarOverlay.addEventListener('click', () => {
+                    htmlElement.classList.remove('sidebar-open');
+                });
+            }
+
+            // --- Notification Slider Toggle Logic ---
+            function toggleNotificationSlider() {
+                htmlElement.classList.toggle('notification-slider-open');
+                notificationSlider.classList.toggle('open');
+
+                if (htmlElement.classList.contains('notification-slider-open')) {
+                    htmlElement.classList.remove('sidebar-open'); // Close sidebar if notification slider opens
+                }
+            }
+
+            if (notificationIcon && notificationSlider && notificationSliderOverlay && closeNotificationSliderBtn) {
+                notificationIcon.addEventListener('click', toggleNotificationSlider);
+                notificationSliderOverlay.addEventListener('click', toggleNotificationSlider);
+                closeNotificationSliderBtn.addEventListener('click', toggleNotificationSlider);
+            }
+
+            // --- Submenu Toggle ---
+            hasSubmenus.forEach(item => {
+                const link = item.querySelector('a');
+                const submenu = item.querySelector('.submenu');
+                const arrow = item.querySelector('.submenu-toggle-arrow');
+
+                if (link && submenu && arrow) {
+                    link.addEventListener('click', (e) => {
+                        // Prevent navigation if it's a parent link with a submenu
+                        const isDirectParentLink = !e.target.closest('.submenu');
+                        if (isDirectParentLink && !link.classList.contains('active')) { // Allow click if it's an active direct link (to prevent closing itself)
+                             e.preventDefault();
+                        }
+
+
+                        hasSubmenus.forEach(otherItem => {
+                            if (otherItem !== item) {
+                                const otherSubmenu = otherItem.querySelector('.submenu');
+                                const otherArrow = otherItem.querySelector('.submenu-toggle-arrow');
+                                if (otherSubmenu && otherArrow && otherSubmenu.classList.contains('open')) {
+                                    otherSubmenu.classList.remove('open');
+                                    otherArrow.classList.remove('rotate');
+                                }
+                            }
+                        });
+
+                        // Only toggle if it's the parent link click or if it's not the active link
+                        if(isDirectParentLink) {
+                            submenu.classList.toggle('open');
+                            arrow.classList.toggle('rotate');
+                        }
+                    });
+                }
+            });
+
+
+            // --- Dynamic Calendar Logic ---
+            const monthYearDisplay = document.getElementById('monthYearDisplay');
+            const prevMonthBtn = document.getElementById('prevMonth');
+            const nextMonthBtn = document.getElementById('nextMonth');
+            const calendarGrid = document.getElementById('calendarGrid');
+            const appointmentName = document.getElementById('appointmentName');
+
+            let currentDate = new Date();
+            let selectedDate = new Date();
+            selectedDate.setHours(0, 0, 0, 0);
+
+            function renderCalendar() {
+                const year = currentDate.getFullYear();
+                const month = currentDate.getMonth();
+
+                const options = { year: 'numeric', month: 'long' };
+                monthYearDisplay.textContent = currentDate.toLocaleDateString('en-US', options);
+
+                const existingDates = calendarGrid.querySelectorAll('.date');
+                existingDates.forEach(dateSpan => dateSpan.remove());
+
+                // Adjust getDay() for Sunday=0 to match your grid starting with Sun
+                const firstDayOfMonth = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+                for (let i = 0; i < firstDayOfMonth; i++) {
+                    const emptySpan = document.createElement('span');
+                    emptySpan.classList.add('date', 'empty');
+                    calendarGrid.appendChild(emptySpan);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateSpan = document.createElement('span');
+                    dateSpan.classList.add('date');
+                    dateSpan.textContent = day;
+
+                    const currentDay = new Date(year, month, day);
+                    currentDay.setHours(0, 0, 0, 0);
+
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+
+                    if (currentDay.getTime() === today.getTime()) {
+                        dateSpan.classList.add('today');
+                    }
+
+                    if (selectedDate && currentDay.getTime() === selectedDate.getTime()) {
+                        dateSpan.classList.add('active');
+                    }
+
+                    dateSpan.addEventListener('click', () => {
+                        const currentActive = calendarGrid.querySelector('.date.active');
+                        if (currentActive) {
+                            currentActive.classList.remove('active');
+                        }
+                        dateSpan.classList.add('active');
+                        selectedDate = currentDay;
+                        updateAppointmentsDisplay(selectedDate);
+                    });
+                    calendarGrid.appendChild(dateSpan);
+                }
+            }
+
+            function updateAppointmentsDisplay(date) {
+                if (appointmentName && date) {
+                    const options = { weekday: 'long', month: 'long', day: 'numeric' };
+                    appointmentName.textContent = `Client Call Scheduled for ${date.toLocaleDateString('en-US', options)}`;
+                } else if (appointmentName) {
+                    appointmentName.textContent = `Client Call: (Select a date)`;
+                }
+            }
+
+            prevMonthBtn.addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+
+            nextMonthBtn.addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+
+            renderCalendar();
+            updateAppointmentsDisplay(selectedDate);
+        });
+    </script>
+</body>
+</html>

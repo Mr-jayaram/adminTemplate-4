@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List - Sales & Service Dashboard</title>
+    <!-- Bootstrap Icons CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" >
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="notification-overlay"></div>
+
+    <div class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                <img src="https://via.placeholder.com/50" alt="Logo"> <!-- Placeholder image -->
+                <span>Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="index.html"><i class="bi bi-house-door-fill"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="bi bi-graph-up"></i> Overview</a></li>
+
+                    <li class="has-submenu">
+                        <a href="#">
+                            <span><i class="bi bi-person-lines-fill"></i> Customers</span>
+                            <i class="bi bi-chevron-down submenu-toggle-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#"><i class="bi bi-people"></i> All Customers</a></li>
+                            <li><a href="#"><i class="bi bi-person-badge"></i> My Customers</a></li>
+                            <li><a href="#"><i class="bi bi-person-add"></i> Add New Customer</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-submenu">
+                        <a href="#">
+                            <span><i class="bi bi-currency-dollar"></i> Deals</span>
+                            <i class="bi bi-chevron-down submenu-toggle-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#"><i class="bi bi-card-list"></i> All Deals</a></li>
+                            <li><a href="#"><i class="bi bi-hourglass-split"></i> Open Deals</a></li>
+                            <li><a href="#"><i class="bi bi-plus-circle"></i> New Opportunity</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-submenu">
+                        <a href="#">
+                            <span><i class="bi bi-box-seam"></i> Products</span>
+                            <i class="bi bi-chevron-down submenu-toggle-arrow rotate"></i> <!-- 'rotate' for open arrow -->
+                        </a>
+                        <ul class="submenu open"> <!-- 'open' to show submenu by default -->
+                            <li><a href="list_product.html" class="active"><i class="bi bi-grid"></i> All Products</a></li>
+                            <li><a href="add_product.html"><i class="bi bi-plus-square"></i> Add New Product</a></li>
+                            <li><a href="#"><i class="bi bi-pencil-square"></i> Manage Products</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="#"><i class="bi bi-person-workspace"></i> Agents</a></li>
+                    <li><a href="#"><i class="bi bi-clipboard-data"></i> Reports</a></li>
+                    <li><a href="#"><i class="bi bi-graph-up-arrow"></i> Analytics</a></li>
+                    <li><a href="#"><i class="bi bi-info-circle"></i> Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content Wrapper -->
+    <div class="dashboard-container container-fluid p-3">
+        <!-- Main content row -->
+        <div class="row g-4 m-0">
+            <!-- Main Content Area - takes 12 cols on small, 9 on extra-large screens -->
+            <div class="main-content col-12">
+                <div class="top-bar d-flex align-items-center flex-wrap p-3">
+                    <!-- Menu Toggle (visible on non-xl, hidden on xl) -->
+                    <div class="menu-toggle me-3 d-xl-none" id="menuToggle">
+                        <i class="bi bi-list"></i>
+                    </div>
+
+                    <!-- Container for search box - order changes for responsiveness -->
+                    <div class="d-flex flex-grow-1 align-items-center order-2 order-xl-1">
+                        <div class="search-box me-xl-0 flex-grow-1">
+                            <i class="bi bi-search"></i>
+                            <input type="text" placeholder="Search products...">
+                        </div>
+                    </div>
+
+                    <!-- User Info (always on the right, order changes for responsiveness) -->
+                    <div class="user-info d-flex align-items-center ms-auto order-1 order-xl-2">
+                        <div class="notifications me-3">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge">4</span>
+                        </div>
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User Avatar" class="avatar me-2">
+                        <span class="user-name d-none d-md-block me-1">Sarah Connor</span>
+                        <i class="bi bi-chevron-down arrow-down"></i>
+                    </div>
+                </div>
+
+             
+
+                <!-- PRODUCT LIST SECTION -->
+                <div class="database-section"> <!-- Reusing .database-section for consistent styling -->
+                    <div class="product-list-header">
+                        <h3>Product List</h3>
+                        <div class="actions">
+                            <a href="add_product.html" class="btn"><i class="bi bi-plus-square"></i> Add New Product</a>
+                            <button class="btn"><i class="bi bi-download"></i> Export CSV</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="database-table product-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>SKU</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="product-info">
+                                            <img src="https://via.placeholder.com/45/ADD8E6/FFFFFF?text=P1" alt="Product Image" class="product-image">
+                                            <span class="product-name">Smart LED TV 55"</span>
+                                        </div>
+                                    </td>
+                                    <td>Electronics</td>
+                                    <td>ELC-TV-001</td>
+                                    <td>₹45,000</td>
+                                    <td>120</td>
+                                    <td class="product-status"><span class="badge badge-in-stock">In Stock</span></td>
+                                    <td class="product-actions">
+                                        <button class="btn btn-edit"><i class="bi bi-pencil"></i> Edit</button>
+                                        <button class="btn btn-delete"><i class="bi bi-trash"></i> Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="product-info">
+                                            <img src="https://via.placeholder.com/45/90EE90/FFFFFF?text=P2" alt="Product Image" class="product-image">
+                                            <span class="product-name">Gaming Laptop X-Pro</span>
+                                        </div>
+                                    </td>
+                                    <td>Gadgets</td>
+                                    <td>GDT-LAP-005</td>
+                                    <td>₹95,500</td>
+                                    <td>15</td>
+                                    <td class="product-status"><span class="badge badge-low-stock">Low Stock</span></td>
+                                    <td class="product-actions">
+                                        <button class="btn btn-edit"><i class="bi bi-pencil"></i> Edit</button>
+                                        <button class="btn btn-delete"><i class="bi bi-trash"></i> Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="product-info">
+                                            <img src="https://via.placeholder.com/45/FFB6C1/FFFFFF?text=P3" alt="Product Image" class="product-image">
+                                            <span class="product-name">Smart Refrigerator</span>
+                                        </div>
+                                    </td>
+                                    <td>Home Appliances</td>
+                                    <td>HAP-REF-002</td>
+                                    <td>₹28,000</td>
+                                    <td>0</td>
+                                    <td class="product-status"><span class="badge badge-out-of-stock">Out of Stock</span></td>
+                                    <td class="product-actions">
+                                        <button class="btn btn-edit"><i class="bi bi-pencil"></i> Edit</button>
+                                        <button class="btn btn-delete"><i class="bi bi-trash"></i> Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="product-info">
+                                            <img src="https://via.placeholder.com/45/D3D3D3/FFFFFF?text=P4" alt="Product Image" class="product-image">
+                                            <span class="product-name">Premium Home Service</span>
+                                        </div>
+                                    </td>
+                                    <td>Services</td>
+                                    <td>SVC-HOM-010</td>
+                                    <td>₹5,000</td>
+                                    <td>Unlimited</td>
+                                    <td class="product-status"><span class="badge badge-in-stock">Available</span></td>
+                                    <td class="product-actions">
+                                        <button class="btn btn-edit"><i class="bi bi-pencil"></i> Edit</button>
+                                        <button class="btn btn-delete"><i class="bi bi-trash"></i> Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="product-info">
+                                            <img src="https://via.placeholder.com/45/ADD8E6/FFFFFF?text=P5" alt="Product Image" class="product-image">
+                                            <span class="product-name">Wireless Headphones</span>
+                                        </div>
+                                    </td>
+                                    <td>Electronics</td>
+                                    <td>ELC-AUD-007</td>
+                                    <td>₹2,500</td>
+                                    <td>75</td>
+                                    <td class="product-status"><span class="badge badge-in-stock">In Stock</span></td>
+                                    <td class="product-actions">
+                                        <button class="btn btn-edit"><i class="bi bi-pencil"></i> Edit</button>
+                                        <button class="btn btn-delete"><i class="bi bi-trash"></i> Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- END PRODUCT LIST SECTION -->
+
+            </div>
+
+          
+        </div>
+    </div>
+
+    <div class="notification-slider" id="notificationSlider">
+        <div class="slider-header">
+            <h3>Notifications</h3>
+            <i class="bi bi-x-lg close-slider" id="closeNotificationSlider"></i>
+        </div>
+        <div class="slider-content">
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-person-fill-add"></i></div>
+                <div class="details">
+                    <div class="title">New customer, John Doe, added!</div>
+                    <div class="time">5 mins ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-ticket-detailed"></i></div>
+                <div class="details">
+                    <div class="title">Ticket #00125 assigned to you.</div>
+                    <div class="time">1 hour ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-currency-dollar"></i></div>
+                <div class="details">
+                    <div class="title">Deal with ABC Corp closed.</div>
+                    <div class="time">Yesterday</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-calendar-event"></i></div>
+                <div class="details">
+                    <div class="title">Meeting with Project Team at 3 PM.</div>
+                    <div class="time">Today</div>
+                </div>
+            </div>
+            <div class="notification-item-slider read">
+                <div class="icon-box"><i class="bi bi-check-circle"></i></div>
+                <div class="details">
+                    <div class="title">Your report was approved.</div>
+                    <div class="time">2 days ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-bullseye"></i></div>
+                <div class="details">
+                    <div class="title">Sales target achieved for this month!</div>
+                    <div class="time">3 days ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider read">
+                <div class="icon-box"><i class="bi bi-chat-text"></i></div>
+                <div class="details">
+                    <div class="title">New message from Support Team.</div>
+                    <div class="time">1 week ago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menuToggle');
+            const htmlElement = document.querySelector('html');
+            const sidebarOverlay = document.querySelector('.overlay');
+            const hasSubmenus = document.querySelectorAll('.has-submenu');
+
+            const notificationIcon = document.querySelector('.user-info .notifications i');
+            const notificationSlider = document.getElementById('notificationSlider');
+            const notificationSliderOverlay = document.querySelector('.notification-overlay');
+            const closeNotificationSliderBtn = document.getElementById('closeNotificationSlider');
+
+            // --- Mobile Sidebar Toggle ---
+            if (menuToggle && htmlElement && sidebarOverlay) {
+                menuToggle.addEventListener('click', () => {
+                    htmlElement.classList.toggle('sidebar-open');
+                    if (htmlElement.classList.contains('sidebar-open')) {
+                        htmlElement.classList.remove('notification-slider-open');
+                        notificationSlider.classList.remove('open');
+                    }
+                });
+
+                sidebarOverlay.addEventListener('click', () => {
+                    htmlElement.classList.remove('sidebar-open');
+                });
+            }
+
+            // --- Notification Slider Toggle Logic ---
+            function toggleNotificationSlider() {
+                htmlElement.classList.toggle('notification-slider-open');
+                notificationSlider.classList.toggle('open');
+
+                if (htmlElement.classList.contains('notification-slider-open')) {
+                    htmlElement.classList.remove('sidebar-open'); // Close sidebar if notification slider opens
+                }
+            }
+
+            if (notificationIcon && notificationSlider && notificationSliderOverlay && closeNotificationSliderBtn) {
+                notificationIcon.addEventListener('click', toggleNotificationSlider);
+                notificationSliderOverlay.addEventListener('click', toggleNotificationSlider);
+                closeNotificationSliderBtn.addEventListener('click', toggleNotificationSlider);
+            }
+
+            // --- Submenu Toggle ---
+            hasSubmenus.forEach(item => {
+                const link = item.querySelector('a');
+                const submenu = item.querySelector('.submenu');
+                const arrow = item.querySelector('.submenu-toggle-arrow');
+
+                if (link && submenu && arrow) {
+                    link.addEventListener('click', (e) => {
+                        // Prevent navigation if it's a parent link with a submenu
+                        const isDirectParentLink = !e.target.closest('.submenu');
+                        // Allow direct navigation if it's an active link that is not a parent
+                        if (isDirectParentLink && !link.classList.contains('active')) {
+                             e.preventDefault();
+                        }
+
+
+                        hasSubmenus.forEach(otherItem => {
+                            if (otherItem !== item) {
+                                const otherSubmenu = otherItem.querySelector('.submenu');
+                                const otherArrow = otherItem.querySelector('.submenu-toggle-arrow');
+                                if (otherSubmenu && otherArrow && otherSubmenu.classList.contains('open')) {
+                                    otherSubmenu.classList.remove('open');
+                                    otherArrow.classList.remove('rotate');
+                                }
+                            }
+                        });
+
+                        // Only toggle if it's the parent link click or if it's not the active link
+                        if(isDirectParentLink) { // This ensures clicking a sub-link won't toggle the parent
+                            submenu.classList.toggle('open');
+                            arrow.classList.toggle('rotate');
+                        }
+                    });
+                }
+            });
+
+
+            // --- Dynamic Calendar Logic ---
+            const monthYearDisplay = document.getElementById('monthYearDisplay');
+            const prevMonthBtn = document.getElementById('prevMonth');
+            const nextMonthBtn = document.getElementById('nextMonth');
+            const calendarGrid = document.getElementById('calendarGrid');
+            const appointmentName = document.getElementById('appointmentName');
+
+            let currentDate = new Date();
+            let selectedDate = new Date();
+            selectedDate.setHours(0, 0, 0, 0);
+
+            function renderCalendar() {
+                const year = currentDate.getFullYear();
+                const month = currentDate.getMonth();
+
+                const options = { year: 'numeric', month: 'long' };
+                monthYearDisplay.textContent = currentDate.toLocaleDateString('en-US', options);
+
+                const existingDates = calendarGrid.querySelectorAll('.date');
+                existingDates.forEach(dateSpan => dateSpan.remove());
+
+                // Adjust getDay() for Sunday=0 to match your grid starting with Sun
+                const firstDayOfMonth = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+                for (let i = 0; i < firstDayOfMonth; i++) {
+                    const emptySpan = document.createElement('span');
+                    emptySpan.classList.add('date', 'empty');
+                    calendarGrid.appendChild(emptySpan);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateSpan = document.createElement('span');
+                    dateSpan.classList.add('date');
+                    dateSpan.textContent = day;
+
+                    const currentDay = new Date(year, month, day);
+                    currentDay.setHours(0, 0, 0, 0);
+
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+
+                    if (currentDay.getTime() === today.getTime()) {
+                        dateSpan.classList.add('today');
+                    }
+
+                    if (selectedDate && currentDay.getTime() === selectedDate.getTime()) {
+                        dateSpan.classList.add('active');
+                    }
+
+                    dateSpan.addEventListener('click', () => {
+                        const currentActive = calendarGrid.querySelector('.date.active');
+                        if (currentActive) {
+                            currentActive.classList.remove('active');
+                        }
+                        dateSpan.classList.add('active');
+                        selectedDate = currentDay;
+                        updateAppointmentsDisplay(selectedDate);
+                    });
+                    calendarGrid.appendChild(dateSpan);
+                }
+            }
+
+            function updateAppointmentsDisplay(date) {
+                if (appointmentName && date) {
+                    const options = { weekday: 'long', month: 'long', day: 'numeric' };
+                    appointmentName.textContent = `Client Call Scheduled for ${date.toLocaleDateString('en-US', options)}`;
+                } else if (appointmentName) {
+                    appointmentName.textContent = `Client Call: (Select a date)`;
+                }
+            }
+
+            prevMonthBtn.addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+
+            nextMonthBtn.addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+
+            renderCalendar();
+            updateAppointmentsDisplay(selectedDate);
+        });
+    </script>
+</body>
+</html>

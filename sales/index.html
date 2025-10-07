@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Service Dashboard</title>
+    <!-- Bootstrap Icons CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" >
+    <!-- styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="notification-overlay"></div>
+
+    <div class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                <img src="https://via.placeholder.com/50" alt="Logo"> <!-- Placeholder image -->
+                <span>Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active"><i class="bi bi-house-door-fill"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="bi bi-graph-up"></i> Overview</a></li>
+
+                    <li class="has-submenu">
+                        <a href="#">
+                            <span><i class="bi bi-person-lines-fill"></i> Customers</span>
+                            <i class="bi bi-chevron-down submenu-toggle-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#"><i class="bi bi-people"></i> All Customers</a></li>
+                            <li><a href="#"><i class="bi bi-person-badge"></i> My Customers</a></li>
+                            <li><a href="#"><i class="bi bi-person-add"></i> Add New Customer</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-submenu">
+                        <a href="#">
+                            <span><i class="bi bi-currency-dollar"></i> Deals</span>
+                            <i class="bi bi-chevron-down submenu-toggle-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#"><i class="bi bi-card-list"></i> All Deals</a></li>
+                            <li><a href="#"><i class="bi bi-hourglass-split"></i> Open Deals</a></li>
+                            <li><a href="#"><i class="bi bi-plus-circle"></i> New Opportunity</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="#"><i class="bi bi-person-workspace"></i> Agents</a></li>
+                    <li><a href="#"><i class="bi bi-clipboard-data"></i> Reports</a></li>
+                    <li><a href="#"><i class="bi bi-graph-up-arrow"></i> Analytics</a></li>
+                    <li><a href="#"><i class="bi bi-info-circle"></i> Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content Wrapper -->
+    <div class="dashboard-container container-fluid p-3">
+        <!-- Main content row -->
+        <div class="row g-4 m-0">
+            <!-- Main Content Area - takes 12 cols on small, 9 on extra-large screens -->
+            <!-- Changed margin-bottom on this to remove specific Bootstrap class, main-content gap handles it -->
+            <div class="main-content col-12 col-xl-9">
+                <div class="top-bar d-flex align-items-center flex-wrap p-3">
+                    <!-- Menu Toggle (visible on non-xl, hidden on xl) -->
+                    <div class="menu-toggle me-3 d-xl-none" id="menuToggle">
+                        <i class="bi bi-list"></i>
+                    </div>
+
+                    <!-- Container for search box - order changes for responsiveness -->
+                    <div class="d-flex flex-grow-1 align-items-center order-2 order-xl-1">
+                        <div class="search-box me-xl-0 flex-grow-1">
+                            <i class="bi bi-search"></i>
+                            <input type="text" placeholder="Search">
+                        </div>
+                    </div>
+
+                    <!-- User Info (always on the right, order changes for responsiveness) -->
+                    <div class="user-info d-flex align-items-center ms-auto order-1 order-xl-2">
+                        <div class="notifications me-3">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge">4</span>
+                        </div>
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User Avatar" class="avatar me-2">
+                        <span class="user-name d-none d-md-block me-1">Sarah Connor</span>
+                        <i class="bi bi-chevron-down arrow-down"></i>
+                    </div>
+                </div>
+
+                <!-- Dashboard Cards - NOW USING FLEXBOX (no Bootstrap row/col) -->
+                <div class="dashboard-cards">
+                    <div> <!-- No Bootstrap col classes here -->
+                        <div class="icon-wrapper"><i class="bi bi-people-fill"></i></div>
+                        <div class="title">Total Customers</div>
+                        <div class="value">850</div>
+                    </div>
+                    <div> <!-- No Bootstrap col classes here -->
+                        <div class="icon-wrapper"><i class="bi bi-ticket-detailed"></i></div>
+                        <div class="title">Open Tickets</div>
+                        <div class="value">45</div>
+                    </div>
+                    <div> <!-- No Bootstrap col classes here -->
+                        <div class="icon-wrapper"><i class="bi bi-currency-dollar"></i></div>
+                        <div class="title">Total Sales</div>
+                        <div class="value">₹ 12000</div>
+                    </div>
+                </div>
+
+                <!-- Sales Performance & Customer Satisfaction - NOW USING FLEXBOX (no Bootstrap row/col) -->
+                <div class="stats-activities">
+                    <div class="statistics"> <!-- No Bootstrap col classes here -->
+                        <div class="statistics-header">
+                            <h3>Sales Performance</h3>
+                            <div class="sort-by">
+                                <select class="form-select form-select-sm">
+                                    <option>Yearly</option>
+                                    <option>Monthly</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder">
+                            <div class="chart-y-axis">
+                                <span>₹ 800</span>
+                                <span>₹ 600</span>
+                                <span>₹ 400</span>
+                                <span>₹ 200</span>
+                                <span>₹ 0</span>
+                            </div>
+                            <div class="chart-bars-container">
+                                <div class="bar-item">
+                                    <div class="bar"></div>
+                                    <div class="bar-label"></div>
+                                </div>
+                                <div class="bar-item">
+                                    <div class="bar"></div>
+                                    <div class="bar-label"></div>
+                                </div>
+                                <div class="bar-item">
+                                    <div class="bar"></div>
+                                    <div class="bar-label"></div>
+                                </div>
+                                <div class="bar-item">
+                                    <div class="bar"></div>
+                                    <div class="bar-label"></div>
+                                </div>
+                                <div class="bar-item">
+                                    <div class="bar"></div>
+                                    <div class="bar-label"></div>
+                                </div>
+                                <div class="bar-item">
+                                    <div class="bar"></div>
+                                    <div class="bar-label"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-activities"> <!-- No Bootstrap col classes here -->
+                        <div class="course-activities-header">
+                            <h3>Customer Satisfaction</h3>
+                        </div>
+                        <div class="chart-donut-container">
+                            <span>75%</span>
+                        </div>
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="color-box"></div> Satisfied
+                            </div>
+                            <div class="legend-item">
+                                <div class="color-box"></div> Unsatisfied
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Interactions Table -->
+                <div class="database-section"> <!-- No Bootstrap margin-bottom, main-content gap handles it -->
+                    <div class="database-header">
+                        <h3>Recent Interactions</h3>
+                        <div class="tabs">
+                            <span class="active">Leads</span>
+                            <span>Tickets</span>
+                            <span>Deals</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="database-table">
+                            <thead>
+                                <tr>
+                                    <th>Contact Name</th>
+                                    <th>Value/ID</th>
+                                    <th>Last Activity</th>
+                                    <th>Status</th>
+                                    <th>Outcome</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="contact-info">
+                                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe">
+                                            <span>John Doe</span>
+                                        </div>
+                                    </td>
+                                    <td>₹5,000</td>
+                                    <td>2022-10-12</td>
+                                    <td class="status">High Priority</td>
+                                    <td class="outcome"><button class="pass">Won</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="contact-info">
+                                            <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="Jane Smith">
+                                            <span>Jane Smith</span>
+                                        </div>
+                                    </td>
+                                    <td>#00123</td>
+                                    <td>2022-10-12</td>
+                                    <td class="status">In Progress</td>
+                                    <td class="outcome"><button class="pass">Resolved</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="contact-info">
+                                            <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Robert Brown">
+                                            <span>Robert Brown</span>
+                                        </div>
+                                    </td>
+                                    <td>₹1,500</td>
+                                    <td>2022-10-12</td>
+                                    <td class="status">Low Priority</td>
+                                    <td class="outcome"><button class="fail">Lost</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="contact-info">
+                                            <img src="https://randomuser.me/api/portraits/men/78.jpg" alt="Alice Johnson">
+                                            <span>Alice Johnson</span>
+                                        </div>
+                                    </td>
+                                    <td>#00124</td>
+                                    <td>2022-10-12</td>
+                                    <td class="status">Escalated</td>
+                                    <td class="outcome"><button class="fail">Pending</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel (Calendar & Team Announcements) - takes 12 cols on small, 3 on extra-large screens -->
+            <div class="right-panel col-12 col-xl-3">
+                <div class="calendar-widget">
+                    <div class="calendar-header">
+                        <i class="bi bi-chevron-left arrow" id="prevMonth"></i>
+                        <span id="monthYearDisplay">January 2022</span>
+                        <i class="bi bi-chevron-right arrow" id="nextMonth"></i>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <span class="day-name">Sat</span>
+                        <span class="day-name">Sun</span>
+                        <span class="day-name">Mon</span>
+                        <span class="day-name">Tue</span>
+                        <span class="day-name">Wed</span>
+                        <span class="day-name">Thu</span>
+                        <span class="day-name">Fri</span>
+                    </div>
+                    <div class="calendar-appointments">
+                        <div class="appointment-item">
+                            <div class="icon"><i class="bi bi-telephone-fill"></i></div>
+                            <div class="details">
+                                <div class="name" id="appointmentName">Client Call: (Select a date)</div>
+                                <div class="time">10 AM - 12 PM</div>
+                            </div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="icon"><i class="bi bi-laptop"></i></div>
+                            <div class="details">
+                                <div class="name">Demo: New Software</div>
+                                <div class="time">1 PM - 3 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notice-board">
+                    <h3>Team Announcements</h3>
+                    <div class="notice-item">
+                        <div class="icon-box"><i class="bi bi-bullhorn"></i></div>
+                        <div class="content">
+                            <div class="title">Q4 Sales Target Review Meeting</div>
+                            <div class="author">By - Sarah Connor</div>
+                        </div>
+                    </div>
+                    <div class="notice-item">
+                        <div class="icon-box"><i class="bi bi-arrow-repeat"></i></div>
+                        <div class="content">
+                            <div class="title">Updated Service Process Guidelines</div>
+                            <div class="author">By - Mark Agent</div>
+                        </div>
+                    </div>
+                    <div class="notice-item">
+                        <div class="icon-box"><i class="bi bi-lightbulb"></i></div>
+                        <div class="content">
+                            <div class="title">New Product Feature Training</div>
+                            <div class="author">By - Team Lead</div>
+                        </div>
+                    </div>
+                    <div class="notice-item">
+                        <div class="icon-box"><i class="bi bi-award"></i></div>
+                        <div class="content">
+                            <div class="title">Top Performer of the Month</div>
+                            <div class="author">By - Management</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-slider" id="notificationSlider">
+        <div class="slider-header">
+            <h3>Notifications</h3>
+            <i class="bi bi-x-lg close-slider" id="closeNotificationSlider"></i>
+        </div>
+        <div class="slider-content">
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-person-fill-add"></i></div>
+                <div class="details">
+                    <div class="title">New customer, John Doe, added!</div>
+                    <div class="time">5 mins ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-ticket-detailed"></i></div>
+                <div class="details">
+                    <div class="title">Ticket #00125 assigned to you.</div>
+                    <div class="time">1 hour ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-currency-dollar"></i></div>
+                <div class="details">
+                    <div class="title">Deal with ABC Corp closed.</div>
+                    <div class="time">Yesterday</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-calendar-event"></i></div>
+                <div class="details">
+                    <div class="title">Meeting with Project Team at 3 PM.</div>
+                    <div class="time">Today</div>
+                </div>
+            </div>
+            <div class="notification-item-slider read">
+                <div class="icon-box"><i class="bi bi-check-circle"></i></div>
+                <div class="details">
+                    <div class="title">Your report was approved.</div>
+                    <div class="time">2 days ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider">
+                <div class="icon-box"><i class="bi bi-bullseye"></i></div>
+                <div class="details">
+                    <div class="title">Sales target achieved for this month!</div>
+                    <div class="time">3 days ago</div>
+                </div>
+            </div>
+            <div class="notification-item-slider read">
+                <div class="icon-box"><i class="bi bi-chat-text"></i></div>
+                <div class="details">
+                    <div class="title">New message from Support Team.</div>
+                    <div class="time">1 week ago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menuToggle');
+            const htmlElement = document.querySelector('html');
+            const sidebarOverlay = document.querySelector('.overlay');
+            const hasSubmenus = document.querySelectorAll('.has-submenu');
+
+            const notificationIcon = document.querySelector('.user-info .notifications i');
+            const notificationSlider = document.getElementById('notificationSlider');
+            const notificationSliderOverlay = document.querySelector('.notification-overlay');
+            const closeNotificationSliderBtn = document.getElementById('closeNotificationSlider');
+
+            // --- Mobile Sidebar Toggle ---
+            if (menuToggle && htmlElement && sidebarOverlay) {
+                menuToggle.addEventListener('click', () => {
+                    htmlElement.classList.toggle('sidebar-open');
+                    if (htmlElement.classList.contains('sidebar-open')) {
+                        htmlElement.classList.remove('notification-slider-open');
+                        notificationSlider.classList.remove('open');
+                    }
+                });
+
+                sidebarOverlay.addEventListener('click', () => {
+                    htmlElement.classList.remove('sidebar-open');
+                });
+            }
+
+            // --- Notification Slider Toggle Logic ---
+            function toggleNotificationSlider() {
+                htmlElement.classList.toggle('notification-slider-open');
+                notificationSlider.classList.toggle('open');
+
+                if (htmlElement.classList.contains('notification-slider-open')) {
+                    htmlElement.classList.remove('sidebar-open');
+                }
+            }
+
+            if (notificationIcon && notificationSlider && notificationSliderOverlay && closeNotificationSliderBtn) {
+                notificationIcon.addEventListener('click', toggleNotificationSlider);
+                notificationSliderOverlay.addEventListener('click', toggleNotificationSlider);
+                closeNotificationSliderBtn.addEventListener('click', toggleNotificationSlider);
+            }
+
+            // --- Submenu Toggle ---
+            hasSubmenus.forEach(item => {
+                const link = item.querySelector('a');
+                const submenu = item.querySelector('.submenu');
+                const arrow = item.querySelector('.submenu-toggle-arrow');
+
+                if (link && submenu && arrow) {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+
+                        hasSubmenus.forEach(otherItem => {
+                            if (otherItem !== item) {
+                                const otherSubmenu = otherItem.querySelector('.submenu');
+                                const otherArrow = otherItem.querySelector('.submenu-toggle-arrow');
+                                if (otherSubmenu && otherArrow && otherSubmenu.classList.contains('open')) {
+                                    otherSubmenu.classList.remove('open');
+                                    otherArrow.classList.remove('rotate');
+                                }
+                            }
+                        });
+
+                        submenu.classList.toggle('open');
+                        arrow.classList.toggle('rotate');
+                    });
+                }
+            });
+
+            // --- Sales Performance Chart Logic ---
+            function renderSalesPerformanceChart() {
+                const salesData = [200, 400, 280, 600, 480, 700];
+                const years = [2017, 2018, 2019, 2020, 2021, 2022];
+                const maxChartValue = 800;
+                const barItems = document.querySelectorAll('.statistics .bar-item');
+
+                barItems.forEach((item, index) => {
+                    if (index < salesData.length) {
+                        const bar = item.querySelector('.bar');
+                        const label = item.querySelector('.bar-label');
+                        const salesValue = salesData[index];
+                        const year = years[index];
+
+                        const heightPercentage = (salesValue / maxChartValue) * 100;
+                        bar.style.height = `${heightPercentage}%`;
+
+                        if (year === 2020) {
+                            bar.style.backgroundColor = 'var(--primary-purple)';
+                        } else {
+                            bar.style.backgroundColor = 'var(--light-purple)';
+                        }
+
+                        label.textContent = year;
+                    }
+                });
+            }
+            renderSalesPerformanceChart();
+
+            // --- Dynamic Calendar Logic ---
+            const monthYearDisplay = document.getElementById('monthYearDisplay');
+            const prevMonthBtn = document.getElementById('prevMonth');
+            const nextMonthBtn = document.getElementById('nextMonth');
+            const calendarGrid = document.getElementById('calendarGrid');
+            const appointmentName = document.getElementById('appointmentName');
+
+            let currentDate = new Date();
+            let selectedDate = new Date();
+            selectedDate.setHours(0, 0, 0, 0);
+
+            function renderCalendar() {
+                const year = currentDate.getFullYear();
+                const month = currentDate.getMonth();
+
+                const options = { year: 'numeric', month: 'long' };
+                monthYearDisplay.textContent = currentDate.toLocaleDateString('en-US', options);
+
+                const existingDates = calendarGrid.querySelectorAll('.date');
+                existingDates.forEach(dateSpan => dateSpan.remove());
+
+                const firstDayOfMonth = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+                let startDayOffset = (firstDayOfMonth === 6) ? 0 : firstDayOfMonth + 1;
+
+                for (let i = 0; i < startDayOffset; i++) {
+                    const emptySpan = document.createElement('span');
+                    emptySpan.classList.add('date', 'empty');
+                    calendarGrid.appendChild(emptySpan);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateSpan = document.createElement('span');
+                    dateSpan.classList.add('date');
+                    dateSpan.textContent = day;
+
+                    const currentDay = new Date(year, month, day);
+                    currentDay.setHours(0, 0, 0, 0);
+
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+
+                    if (currentDay.getTime() === today.getTime()) {
+                        dateSpan.classList.add('today');
+                    }
+
+                    if (selectedDate && currentDay.getTime() === selectedDate.getTime()) {
+                        dateSpan.classList.add('active');
+                    }
+
+                    dateSpan.addEventListener('click', () => {
+                        const currentActive = calendarGrid.querySelector('.date.active');
+                        if (currentActive) {
+                            currentActive.classList.remove('active');
+                        }
+                        dateSpan.classList.add('active');
+                        selectedDate = currentDay;
+                        updateAppointmentsDisplay(selectedDate);
+                    });
+                    calendarGrid.appendChild(dateSpan);
+                }
+            }
+
+            function updateAppointmentsDisplay(date) {
+                if (appointmentName && date) {
+                    const options = { weekday: 'long', month: 'long', day: 'numeric' };
+                    appointmentName.textContent = `Client Call Scheduled for ${date.toLocaleDateString('en-US', options)}`;
+                } else if (appointmentName) {
+                    appointmentName.textContent = `Client Call: (Select a date)`;
+                }
+            }
+
+            prevMonthBtn.addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+
+            nextMonthBtn.addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+
+            renderCalendar();
+            updateAppointmentsDisplay(selectedDate);
+        });
+    </script>
+</body>
+</html>
